@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Botanica - Cây Cảnh & Không Gian Xanh</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #1e3d2f;
+      --primary-light: #2d5a45;
+      --accent: #d4a373;
+      --accent-hover: #b88656;
+      --bg-cream: #faf8f5;
+      --bg-card: #ffffff;
+      --text-main: #242e2b;
+      --text-muted: #6e7a75;
+      --border: #e6e2db;
+      --radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 248, 245, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 99px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 99px;
+      background: rgba(30, 61, 47, 0.08);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      line-height: 1.15;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+
+    .stat-item h4 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-img-box {
+      width: 100%;
+      height: 480px;
+      background: linear-gradient(135deg, #a3b899 0%, #6b8e6f 100%);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 40px rgba(30, 61, 47, 0.12);
+    }
+
+    .floating-badge {
+      position: absolute;
+      bottom: 2rem;
+      left: -1rem;
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Products / Filter Section */
+    .products-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.25rem;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+    }
+
+    .product-img-wrapper {
+      width: 100%;
+      height: 220px;
+      background: #f0eee9;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .product-tag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-icon:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Toast Alert */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #e3ede8;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 868px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 2rem;
+      }
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">🌿 Aura Botanica</a>
+      <ul class="nav-links">
+        <li><a href="#about">Về chúng tôi</a></li>
+        <li><a href="#products">Cây cảnh</a></li>
+        <li><a href="#services">Dịch vụ xanh</a></li>
+        <li><a href="#care">Cẩm nang</a></li>
+      </ul>
+      <button class="btn btn-primary" onclick="showToast('Liên hệ tư vấn thành công!')">Tư Vấn Ngay</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="about">
+    <div class="hero-content">
+      <span class="badge">🌱 Botanical Studio & Living Decor</span>
+      <h1 class="hero-title">Đưa thiên nhiên chạm vào từng góc sống.</h1>
+      <p class="hero-desc">
+        Aura Botanica tuyển chọn những dòng cây cảnh thanh lọc không khí, tiểu cảnh Terrarium tinh tế giúp cân bằng năng lượng và tái tạo không gian làm việc.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">Khám phá bộ sưu tập</a>
+        <a href="#services" class="btn btn-outline">Dịch vụ chăm sóc</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h4>100%</h4>
+          <p>Cây dưỡng khỏe</p>
+        </div>
+        <div class="stat-item">
+          <h4>30 Ngày</h4>
+          <p>Bảo hành 1 đổi 1</p>
+        </div>
+        <div class="stat-item">
+          <h4>5.000+</h4>
+          <p>Không gian xanh dựng mới</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="hero-img-box">
+        <span style="font-size: 7rem;">🪴</span>
+      </div>
+      <div class="floating-badge">
+        <span style="font-size: 1.8rem;">✨</span>
+        <div>
+          <strong style="display: block; font-size: 0.95rem; color: var(--primary);">Tặng cẩm nang</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Hướng dẫn chăm sóc miễn phí</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products-section" id="products">
+    <div class="section-header">
+      <h2 class="section-title">Bộ Sưu Tập Nổi Bật</h2>
+      <p style="color: var(--text-muted);">Lựa chọn loài cây phù hợp với ánh sáng và phong cách căn phòng của bạn</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterCategory('all', this)">Tất cả</button>
+      <button class="tab-btn" onclick="filterCategory('indoor', this)">Cây trong nhà</button>
+      <button class="tab-btn" onclick="filterCategory('desk', this)">Để bàn mini</button>
+      <button class="tab-btn" onclick="filterCategory('terrarium', this)">Terrarium</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      <div class="product-card" data-category="indoor">
+        <div class="product-img-wrapper">🌿</div>
+        <h3 class="product-title">Monstera Deliciosa</h3>
+        <p class="product-tag">Lọc không khí • Dễ chăm</p>
+        <div class="product-footer">
+          <span class="product-price">320.000₫</span>
+          <button class="btn-icon" onclick="addToCart('Monstera Deliciosa')">＋</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="desk">
+        <div class="product-img-wrapper">🌵</div>
+        <h3 class="product-title">Kim Tiền Mini</h3>
+        <p class="product-tag">Hút tài lộc • Để bàn làm việc</p>
+        <div class="product-footer">
+          <span class="product-price">180.000₫</span>
+          <button class="btn-icon" onclick="addToCart('Kim Tiền Mini')">＋</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="terrarium">
+        <div class="product-img-wrapper">🫙</div>
+        <h3 class="product-title">Rừng Rêu Bán Kín</h3>
+        <p class="product-tag">Hệ sinh thái tự dưỡng mini</p>
+        <div class="product-footer">
+          <span class="product-price">550.000₫</span>
+          <button class="btn-icon" onclick="addToCart('Rừng Rêu Bán Kín')">＋</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="indoor">
+        <div class="product-img-wrapper">🍃</div>
+        <h3 class="product-title">Trầu Bà Thanh Xuân</h3>
+        <p class="product-tag">Tán xòe rộng • Chịu bóng râm</p>
+        <div class="product-footer">
+          <span class="product-price">290.000₫</span>
+          <button class="btn-icon" onclick="addToCart('Trầu Bà Thanh Xuân')">＋</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg">Đã thêm vào danh sách yêu thích!</div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Aura Botanica Studio. Mang mầm xanh thư thái đến ngôi nhà bạn.</p>
+  </footer>
+
+  <!-- Interactivity Script -->
+  <script>
+    // Tab Filter Logic
+    function filterCategory(category, element) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Toast Alert
+    function showToast(message) {
+      const toast = document.getElementById('toastMsg');
+      toast.innerText = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    function addToCart(name) {
+      showToast(`Đã thêm "${name}" vào giỏ hàng!`);
+    }
+  </script>
+</body>
+</html>
+
